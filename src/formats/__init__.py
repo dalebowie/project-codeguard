@@ -13,9 +13,10 @@ Available Formats:
 - CodexFormat: Generates .md files for OpenAI Codex
 - OpenClawFormat: Generates .md files for OpenClaw AI assistant
 - HermesFormat: Generates .md files for Hermes AI coding agent
+- BobFormat: Generates .md files for IBM Bob
 
 Usage:
-    from formats import BaseFormat, ProcessedRule, CursorFormat, WindsurfFormat, CopilotFormat, AgentSkillsFormat, AntigravityFormat, OpenCodeFormat, CodexFormat, OpenClawFormat, HermesFormat
+    from formats import BaseFormat, ProcessedRule, BobFormat, CursorFormat, WindsurfFormat, CopilotFormat, AgentSkillsFormat, AntigravityFormat, OpenCodeFormat, CodexFormat, OpenClawFormat, HermesFormat
 
     version = "1.0.0"
     formats = [
@@ -28,10 +29,12 @@ Usage:
         CodexFormat(version),
         OpenClawFormat(version),
         HermesFormat(version),
+        BobFormat(version),
     ]
 """
 
 from formats.base import BaseFormat, ProcessedRule
+from formats.bob import BobFormat
 from formats.cursor import CursorFormat
 from formats.windsurf import WindsurfFormat
 from formats.copilot import CopilotFormat
@@ -54,4 +57,5 @@ __all__ = [
     "CodexFormat",
     "OpenClawFormat",
     "HermesFormat",
+    "BobFormat",
 ]

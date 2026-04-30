@@ -23,6 +23,7 @@ from formats import (
     CodexFormat,
     OpenClawFormat,
     HermesFormat,
+    BobFormat,
 )
 from utils import get_version_from_pyproject
 from validate_versions import set_plugin_version, set_marketplace_version
@@ -136,6 +137,7 @@ def convert_rules(
         WindsurfFormat(version),
         CopilotFormat(version),
         AntigravityFormat(version),
+        BobFormat(version),
     ]
 
     # Only include Agent Skills–based formats (skills with SKILL.md) for core rules
@@ -287,6 +289,12 @@ def convert_rules(
         hermes_skill_dir.mkdir(parents=True, exist_ok=True)
         shutil.copy2(output_skill_path, hermes_skill_dir / "SKILL.md")
         print(f"Copied SKILL.md to {hermes_skill_dir / 'SKILL.md'}")
+
+        # Copy SKILL.md to the Bob skill directory (.bob/skills/software-security/).
+        bob_skill_dir = Path(output_dir) / ".bob" / "skills" / "software-security"
+        bob_skill_dir.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(output_skill_path, bob_skill_dir / "SKILL.md")
+        print(f"Copied SKILL.md to {bob_skill_dir / 'SKILL.md'}")
 
     return results
 

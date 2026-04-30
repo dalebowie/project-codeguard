@@ -59,6 +59,7 @@ jobs:
           zip -r ../ide-rules-codex.zip .codex/
           zip -r ../ide-rules-openclaw.zip .openclaw/
           zip -r ../ide-rules-hermes.zip .hermes/
+          zip -r ../ide-rules-bob.zip .bob/
           cd ..
           zip -r ide-rules-all.zip dist/
           ls -lh ide-rules-*.zip
@@ -77,5 +78,6 @@ jobs:
             ide-rules-codex.zip \
             ide-rules-openclaw.zip \
             ide-rules-hermes.zip \
+            ide-rules-bob.zip \
             --clobber
 

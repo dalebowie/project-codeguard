@@ -51,6 +51,12 @@ Before you begin, familiarize yourself with how rules work in your AI coding too
 
     :material-book-open-page-variant: [Hermes Skills Documentation](https://hermes-agent.nousresearch.com/docs/skills/)
 
+=== "Bob"
+
+    Bob uses `.bob/rules` for rule configuration.
+    
+    :material-book-open-page-variant: [Bob Rules Documentation](https://bob.ibm.com/docs/ide/configuration/rules)
+
 ## Installation
 
 Not sure which route fits your situation? See **[Choosing an Install Path](install-paths.md)** for a comparison of rule files, Agent Skills, MCP, and project- vs user-scope installs.
@@ -63,6 +69,18 @@ Not sure which route fits your situation? See **[Choosing an Install Path](insta
 ### Option 1: Install Pre-built Rules (Recommended)
 
 Select your AI coding tool and follow the instructions:
+
+=== "Bob"
+
+    1. **Download** [`ide-rules-bob.zip`](https://github.com/cosai-oasis/project-codeguard/releases) from the Releases page
+    2. **Extract** the ZIP file
+    3. **Copy** the `.bob/` directory to your project root:
+
+        ```bash
+        cp -r .bob/ /path/to/your/project/
+        ```
+
+    4. **Restart** Bob to load the rules
 
 === "Cursor"
 
@@ -315,6 +333,7 @@ For GitHub repositories, you can automate rule updates with a workflow that runs
 
 ### Supported Formats
 
+- Bob (`.bob/rules/`)
 - Cursor (`.cursor/rules/`)
 - Windsurf (`.windsurf/rules/`)
 - GitHub Copilot (`.github/instructions/`)
@@ -339,6 +358,8 @@ After installation, your project structure should include:
 ```
 your-project/
 ├── .agent/
+│   └── rules/
+├── .bob/
 │   └── rules/
 ├── .codex/
 │   └── skills/
